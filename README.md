@@ -71,3 +71,68 @@ flowchart LR
     UC2 -. "<<include>>" .-> UC1
     UC3 -. "<<include>>" .-> UC1
     UC4 -. "<<include>>" .-> UC1
+### 2.1 Use Case Diagram
+```mermaid
+flowchart LR
+    %% Actor
+    User((👤 User))
+
+    %% System Boundary
+    subgraph SecureVault [SecureVault System]
+        direction TB
+        UC1([Login])
+        UC2([Add Entry])
+        UC3([View Entry])
+        UC4([Delete Entry])
+    end
+
+    %% Associations
+    User --> UC1
+    User --> UC2
+    User --> UC3
+    User --> UC4
+
+    %% Include Relationships
+    UC2 -. "<<include>>" .-> UC1
+    UC3 -. "<<include>>" .-> UC1
+    UC4 -. "<<include>>" .-> UC1
+
+### For the Class Diagram:
+
+```markdown
+### 2.2 Class Diagram
+```mermaid
+classDiagram
+    class User {
+        -String userId
+        -String username
+        -String masterPasswordHash
+        +login()
+        +logout()
+    }
+
+    class VaultEntry {
+        -String entryId
+        -String websiteUrl
+        -String encryptedPassword
+        +createEntry()
+        +deleteEntry()
+    }
+
+    class EncryptionService {
+        -String algorithm
+        +encryptData()
+        +decryptData()
+    }
+
+    class DatabaseConnection {
+        -String connectionString
+        +connect()
+        +executeQuery()
+    }
+
+    %% Relationships
+    User "1" --> "0..*" VaultEntry : Owns
+    VaultEntry ..> EncryptionService : <<uses>>
+    VaultEntry --> DatabaseConnection : Saves to
+    User --> DatabaseConnection : Authenticates via
